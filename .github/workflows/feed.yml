@@ -13,8 +13,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - run: node feed/build.mjs site/v1 https://anu-sin-theta.github.io/khatka/v1/
-      - run: cp feed/page/* extension/icons/128.png site/
+      - run: node feed/build.mjs site/v1 https://anu-sin-theta.github.io/sniffr-watch/v1/
+      - run: cp feed/page/* extension/icons/128.png extension/ui/dog.svg site/
       - uses: actions/upload-pages-artifact@v5
         with: { path: site }
   # A separate job with a retry, because GitHub sometimes needs a moment before it can see the upload.
@@ -22,7 +22,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: { name: github-pages, url: 'https://anu-sin-theta.github.io/khatka/' }
+    environment: { name: github-pages, url: 'https://anu-sin-theta.github.io/sniffr-watch/' }
     steps:
       - run: sleep 10
       - id: first

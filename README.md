@@ -1,17 +1,15 @@
-<p align="center"><img src="extension/icons/128.png" width="88" alt=""></p>
-<h1 align="center">Khatka</h1>
+<p align="center"><img src="extension/ui/dog.svg" width="200" alt="A robot dog unfolding from its armour"></p>
+<h1 align="center">Sniffr Watch</h1>
 <p align="center">A free browser extension that stops you before you open a scam link.</p>
 
-*Khatka* (खटका) is Hindi for that small jolt when something feels off.
-
-![Khatka stopping a reported scam site](docs/warning.png)
+![Sniffr Watch stopping a reported scam site](docs/warning.png)
 
 ## What it does
 
 - **Stops scam sites before they open.** It checks a public list of about 490,000 reported sites, rebuilt about every hour.
 - **Spots new ones that aren't on any list yet.** Small models on your device look at the address and the page.
 - **Marks bad links in your chats and mail,** including WhatsApp Web, Telegram, Gmail, Outlook and Instagram.
-- **Checks a strange message for you.** Paste it in and Khatka checks its links.
+- **Checks a strange message for you.** Paste it in and Sniffr Watch checks its links.
 - **Helps if you already typed something.** It shows what to do first, including India's 1930 helpline.
 - **Works with your own AI if you want.** Add any OpenAI-style service in settings. It's off by default.
 
@@ -21,7 +19,7 @@ No account, no ads, no tracking. Works in Chrome and Firefox.
 
 ## Try it
 
-Khatka isn't on the stores yet. Get the zip for your browser from [Releases](https://github.com/anu-sin-theta/khatka/releases).
+Sniffr Watch isn't on the stores yet. Get the zip for your browser from [Releases](https://github.com/anu-sin-theta/sniffr-watch/releases).
 
 **Chrome, Edge, Brave:** unzip it, open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick the folder.
 
@@ -36,7 +34,7 @@ Khatka isn't on the stores yet. Get the zip for your browser from [Releases](htt
 
 ### Checking one link without telling anyone
 
-The list is split into 4,096 tiny files of about 600 bytes. Khatka turns a site name into a fingerprint, and the first three characters pick the file. It downloads that one file and looks for the match on your device. GitHub sees which file, not which site.
+The list is split into 4,096 tiny files of about 600 bytes. Sniffr Watch turns a site name into a fingerprint, and the first three characters pick the file. It downloads that one file and looks for the match on your device. GitHub sees which file, not which site.
 
 You can also keep the whole list on your device (about 2.5 MB), so nothing about your browsing leaves it. More in the [privacy policy](PRIVACY.md).
 
@@ -75,7 +73,7 @@ npm run test:firefox
 
 The browser tests need test copies of the browsers: `npx puppeteer browsers install chrome` and `npx puppeteer browsers install firefox`. For Firefox, also set `FIREFOX` to the path it prints.
 
-Khatka got a site wrong? [Tell us here](https://github.com/anu-sin-theta/khatka/issues/new?template=wrong-result.yml).
+Sniffr Watch got a site wrong? [Tell us here](https://github.com/anu-sin-theta/sniffr-watch/issues/new?template=wrong-result.yml).
 
 ## Thanks
 

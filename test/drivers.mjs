@@ -15,9 +15,9 @@ export async function chromeDriver(ext, port) {
 }
 
 export async function firefoxDriver(ext, port) {
-  const uuid = '11111111-2222-3333-4444-555555555555', home = fs.mkdtempSync(path.join(os.tmpdir(), 'khatka-')), profile = `${home}/p`, remote = port + 100;
+  const uuid = '11111111-2222-3333-4444-555555555555', home = fs.mkdtempSync(path.join(os.tmpdir(), 'sniffr-watch-')), profile = `${home}/p`, remote = port + 100;
   fs.mkdirSync(`${home}/Library/Application Support`, { recursive: true }); fs.mkdirSync(profile);
-  const prefs = { 'marionette.port': remote, 'network.proxy.type': 1, 'network.proxy.http': '127.0.0.1', 'network.proxy.http_port': port, 'dom.security.https_first': false, 'browser.shell.checkDefaultBrowser': false, 'datareporting.policy.dataSubmissionEnabled': false, 'app.update.disabledForTesting': true, 'extensions.webextensions.uuids': JSON.stringify({ 'khatka@anu-sin-theta.github.io': uuid }) };
+  const prefs = { 'marionette.port': remote, 'network.proxy.type': 1, 'network.proxy.http': '127.0.0.1', 'network.proxy.http_port': port, 'dom.security.https_first': false, 'browser.shell.checkDefaultBrowser': false, 'datareporting.policy.dataSubmissionEnabled': false, 'app.update.disabledForTesting': true, 'extensions.webextensions.uuids': JSON.stringify({ 'sniffr-watch@anu-sin-theta.github.io': uuid }) };
   fs.writeFileSync(`${profile}/user.js`, Object.entries(prefs).map(([k, v]) => `user_pref(${JSON.stringify(k)}, ${JSON.stringify(v)});`).join('\n'));
   const app = spawn(process.env.FIREFOX || await puppeteer.executablePath({ browser: 'firefox' }), ['--marionette', '--headless', '--no-remote', '--profile', profile], { env: { ...process.env, HOME: home, CFFIXED_USER_HOME: home, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1' }, stdio: 'ignore' });
   let sock;

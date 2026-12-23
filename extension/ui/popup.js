@@ -5,7 +5,7 @@ const [tab] = await api.tabs.query({ active: true, currentWindow: true });
 const v = tab?.url && (await call('status', { tabId: tab.id, url: tab.url }).catch(() => null));
 if (!v) {
   $('head').textContent = 'Nothing to check here.';
-  $('sub').textContent = 'Khatka checks normal websites.';
+  $('sub').textContent = 'Sniffr Watch checks normal websites.';
 } else {
   const [text, tone] = WORDS[v.level];
   $('head').textContent = v.level === 'danger' ? 'Likely a scam site.' : v.level === 'caution' ? 'Something feels off here.' : text;

@@ -29,7 +29,7 @@ const server = http.createServer((q, r) => {
   send(PAGES[u.hostname] ? 200 : 404, 'text/html', PAGES[u.hostname] || 'none');
 }).listen(port);
 const dir = `dist-test-${kind}`;
-execFileSync('node', ['scripts/build.mjs'], { env: { ...process.env, KHATKA_FEED: `${me}/v1/`, DIST: dir } });
+execFileSync('node', ['scripts/build.mjs'], { env: { ...process.env, SNIFFR_FEED: `${me}/v1/`, DIST: dir } });
 { // real chat sites are https only, so the test copy also treats this made-up one as a chat site
   const f = `${dir}/${kind}/manifest.json`; fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('https://web.whatsapp.com/*', 'http://my-chat-app.example/*'));
 }
@@ -37,7 +37,7 @@ const ext = path.resolve(dir, kind), ff = kind === 'firefox', wait = (ms) => new
 const until = async (f, what) => { let why = ''; for (let i = 0; i < 50; i++) { try { const v = await f(); if (v) return v; } catch (e) { why = e.message; } await wait(150); } throw new Error(`Timed out: ${what} ${why}`); };
 let passed = 0; const ok = (name) => { passed++; console.log(`  ok  ${name}`); };
 const text = (t, q) => t.run((q) => document.querySelector(q)?.textContent || '', q), has = (t, q) => t.run((q) => !!document.querySelector(q), q), click = (t, q) => t.run((q) => document.querySelector(q).click(), q);
-const shot = async (t, n) => { if (shots) { await wait(300); await t.shot(`${shots}/${kind}-${n}.png`); } };
+const shot = async (t, n) => { if (shots) { await wait(n === 'warning' ? 3500 : 300); /* let the dog unfold */ await t.shot(`${shots}/${kind}-${n}.png`); } };
 const driver = await (ff ? firefoxDriver : chromeDriver)(ext, port), { base } = driver;
 try {
   const ui = await driver.tab(1000, 900);
@@ -64,7 +64,7 @@ try {
   await ui.run(async (url) => { const a = globalThis.browser ?? chrome; await a.storage.local.set({ ai: { on: true, url, model: 'm', key: 'k1' } }); }, me);
   const answer = await ask('ask', 'http://nimbus'); assert.equal(answer.value?.verdict, 'scam', JSON.stringify(answer)); assert.equal(aiBody.auth, 'Bearer k1'); assert.ok(!JSON.stringify(aiBody).includes('http://nimbus-files.example/')); ok('own AI works and gets the site name, not the full address');
 
-  await p.go('http://my-chat-app.example/'); await until(() => has(p, '#bad[data-khatka=danger]'), 'marked link'); assert.ok(!(await has(p, '#good[data-khatka]'))); ok('a bad link in a chat is marked, a good one is not'); await shot(p, 'chat');
+  await p.go('http://my-chat-app.example/'); await until(() => has(p, '#bad[data-sniffr=danger]'), 'marked link'); assert.ok(!(await has(p, '#good[data-sniffr]'))); ok('a bad link in a chat is marked, a good one is not'); await shot(p, 'chat');
 
   await p.go('http://reported-scam-site.example/x'); await warned(); await wait(300); await click(p, '#open');
   await until(async () => (await p.url()).startsWith('http://reported-scam-site.example'), 'opened anyway'); await wait(1000); assert.ok((await p.url()).startsWith('http://reported')); ok('"open it anyway" works');

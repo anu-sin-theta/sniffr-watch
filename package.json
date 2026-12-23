@@ -1,6 +1,6 @@
 {
-  "name": "khatka",
-  "version": "1.0.0",
+  "name": "sniffr-watch",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "license": "MIT",

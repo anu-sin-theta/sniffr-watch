@@ -1,5 +1,5 @@
 // Reads the parts of a page the scam check needs. Never reads what you type.
-globalThis.khatkaCollect = (doc, url) => {
+globalThis.sniffrCollect = (doc, url) => {
   const attr = (n, k) => Element.prototype.getAttribute.call(n, k) || ''; // forms can hide the normal method
   const all = (q) => [...doc.querySelectorAll(q)];
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'TEMPLATE']);

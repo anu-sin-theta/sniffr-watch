@@ -41,7 +41,7 @@ async function checkHost(raw) {
 const passes = async () => (await api.storage.session.get({ passes: [] })).passes;
 
 // ---- tabs -----------------------------------------------------------------
-const LOOK = { danger: ['!', '#c8321f'], caution: ['?', '#b06a00'] };
+const LOOK = { danger: ['!', '#c21f3a'], caution: ['?', '#6d28d9'] };
 async function show(tabId, v) {
   await api.storage.session.set({ [`tab${tabId}`]: v });
   const [text, color] = LOOK[v.level] || ['', '#000'];
@@ -69,7 +69,7 @@ async function block(tabId, url, v) {
   await settings((s) => ({ blocked: s.blocked + 1 }));
   await api.tabs.update(tabId, { url: self(`ui/warning.html#${encodeURIComponent(JSON.stringify({ url, host: v.host, reasons: v.reasons, listed: v.listed }))}`) });
 }
-const quiet = (p) => p.catch((e) => console.warn('khatka:', e.message));
+const quiet = (p) => p.catch((e) => console.warn('sniffr:', e.message));
 const nav = (d) => { if (d.frameId === 0 && d.documentLifecycle !== 'prerender') quiet(visit(d.tabId, d.url)); };
 api.webNavigation.onBeforeNavigate.addListener(nav);
 api.webNavigation.onCommitted.addListener((d) => { if (latest.get(d.tabId) !== d.url) nav(d); }); // catches redirects
@@ -170,7 +170,7 @@ api.alarms.onAlarm.addListener((a) => { if (a.name === 'sync') quiet(sync()); })
 api.runtime.onStartup.addListener(() => { hourly(); quiet(sync()); });
 api.runtime.onInstalled.addListener(async ({ reason }) => {
   hourly();
-  api.contextMenus?.create({ id: 'check', title: 'Check this link with Khatka', contexts: ['link'] }, () => void api.runtime.lastError);
+  api.contextMenus?.create({ id: 'check', title: 'Check this link with Sniffr Watch', contexts: ['link'] }, () => void api.runtime.lastError);
   if (reason === 'install') await api.tabs.create({ url: self('ui/welcome.html') });
   quiet(sync());
 });

@@ -32,7 +32,7 @@ $('ai').onsubmit = async (e) => {
     if (!ai.model) throw new Error('Add the model name.');
     if (!(await allowData('websiteContent'))) throw new Error('Not turned on, because sending page text was not allowed.');
     await settings({ ai });
-    $('aimsg').textContent = 'On. Look for “Ask my AI” in the Khatka popup.';
+    $('aimsg').textContent = 'On. Look for “Ask my AI” in the Sniffr Watch popup.';
   } catch (x) { $('aimsg').textContent = x.message; }
 };
 $('off').onclick = async () => { await settings({ ai: { on: false, url: '', model: '', key: '' } }); await draw(); $('aimsg').textContent = 'Off. The key is deleted.'; };

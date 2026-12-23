@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Welcome to Khatka</title>
+<title>Welcome to Sniffr Watch</title>
 <link rel="stylesheet" href="ui.css">
 <link rel="icon" href="../icons/32.png">
 <script type="module" src="welcome.js"></script>
 </head>
 <body class="">
 <main>
-<div class="logo"><img src="../icons/128.png" alt="">Khatka</div>
-<div class="stack"><h1>Khatka is on. It speaks up when a site feels off.</h1>
-<p class="dim">Khatka is Hindi for that small jolt when something is not right. It checks each site you open and stops you before you land on a likely scam.</p></div>
-<div class="stack" id="access" hidden><h2>Allow Khatka to check sites</h2><p>Firefox needs your OK before Khatka can look at the sites you open.</p><div><button id="grant">Allow</button></div></div>
+<div class="logo"><img src="../icons/128.png" alt="">Sniffr Watch</div>
+<div class="stack"><img class="dog" src="dog.svg" alt=""><h1>Sniffr Watch is on. It speaks up when a site feels off.</h1>
+<p class="dim">It checks each site you open and stops you before you land on a likely scam.</p></div>
+<div class="stack" id="access" hidden><h2>Allow Sniffr Watch to check sites</h2><p>Firefox needs your OK before Sniffr Watch can look at the sites you open.</p><div><button id="grant">Allow</button></div></div>
 <div class="stack"><h2>How should it check the scam list?</h2>
-<label class="pick"><input type="radio" name="mode" value="live" checked><b>Live check, best protection</b><span class="dim">For most sites you open, Khatka downloads one small piece of the list from GitHub. The piece is picked by a short code that many sites share, so GitHub can’t be sure which site it was. If a site looks suspicious, Khatka also asks the public domain registry how old it is, and that sends the site’s name.</span></label>
+<label class="pick"><input type="radio" name="mode" value="live" checked><b>Live check, best protection</b><span class="dim">For most sites you open, Sniffr Watch downloads one small piece of the list from GitHub. The piece is picked by a short code that many sites share, so GitHub can’t be sure which site it was. If a site looks suspicious, Sniffr Watch also asks the public domain registry how old it is, and that sends the site’s name.</span></label>
 <label class="pick"><input type="radio" name="mode" value="copy"><b>Keep the list on my device</b><span class="dim">Nothing about your browsing leaves your device. It downloads about 2.5 MB each week plus small hourly updates. New scams can take up to an hour longer to show up, and site age is not checked.</span></label>
 <div class="row"><button id="save">Save my choice</button><span id="done" class="good" role="status"></span></div>
 <p class="dim small">Until you choose, the list stays on your device. You can change this any time in settings.</p></div>

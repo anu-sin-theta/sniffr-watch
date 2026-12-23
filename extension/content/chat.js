@@ -4,8 +4,8 @@
   let timer;
   const paint = (a) => {
     const level = known.get(a.href);
-    if (level && a.dataset.khatka !== level) { a.dataset.khatka = level; a.title = level === 'danger' ? 'Khatka: likely a scam. Don’t open this.' : 'Khatka: be careful with this link.'; }
-    else if (!level && a.dataset.khatka) { delete a.dataset.khatka; a.removeAttribute('title'); }
+    if (level && a.dataset.sniffr !== level) { a.dataset.sniffr = level; a.title = level === 'danger' ? 'Sniffr Watch: likely a scam. Don’t open this.' : 'Sniffr Watch: be careful with this link.'; }
+    else if (!level && a.dataset.sniffr) { delete a.dataset.sniffr; a.removeAttribute('title'); }
   };
   const scan = async () => {
     timer = 0;

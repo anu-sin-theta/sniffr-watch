@@ -6,7 +6,7 @@
   const send = async (m) => { try { return (await api.runtime.sendMessage(m))?.value; } catch { return null; } };
   const check = async () => {
     if (!(await send({ do: 'wants' }))) return;
-    const page = khatkaCollect(document, location.href), key = page.url + page.inputs.length + page.title;
+    const page = sniffrCollect(document, location.href), key = page.url + page.inputs.length + page.title;
     if (key === last) return;
     last = key;
     const v = await send({ do: 'page', page });
@@ -20,10 +20,10 @@
     const el = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
     const style = el('style', '', `
       :host{all:initial!important;position:fixed!important;z-index:2147483647!important;top:12px!important;left:50%!important;transform:translateX(-50%)!important;width:min(460px,calc(100vw - 24px))!important;display:block!important}
-      .c{font:15px/1.45 system-ui,sans-serif;color:#2a1a08;background:#ffc53d;border-radius:14px;padding:16px 18px;box-shadow:0 10px 34px #0005}
+      .c{font:15px/1.45 system-ui,sans-serif;color:#fff;background:#0d0b14;border:2px solid #a78bfa;border-radius:14px;padding:16px 18px;box-shadow:0 10px 34px #0005}
       b{display:block;font-size:17px;margin-bottom:4px}ul{margin:8px 0 0;padding-left:18px}.r{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-      button{font:600 14px system-ui,sans-serif;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:#2a1a08;color:#fff}
-      button.q{background:#0000;color:#2a1a08;box-shadow:inset 0 0 0 1.5px #2a1a0880}button:focus-visible{outline:3px solid #fff;outline-offset:2px}`);
+      button{font:600 14px system-ui,sans-serif;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:#a78bfa;color:#0d0b14}
+      button.q{background:#0000;color:#fff;box-shadow:inset 0 0 0 1.5px #6b5c94}button:focus-visible{outline:3px solid #fff;outline-offset:2px}`);
     const card = el('div', 'c', ''), list = document.createElement('ul'), row = el('div', 'r', '');
     card.setAttribute('role', 'alert');
     for (const r of v.reasons.slice(0, 4)) list.append(el('li', '', r));

@@ -8,7 +8,7 @@ import { settings } from './store.js';
 const RECENT_ROW = SIZE + 2, WEEK = 7 * 864e5;
 
 const db = () => new Promise((ok, no) => {
-  const r = indexedDB.open('khatka', 1);
+  const r = indexedDB.open('sniffr-watch', 1);
   r.onupgradeneeded = () => r.result.createObjectStore('files');
   r.onsuccess = () => ok(r.result);
   r.onerror = () => no(r.error);
