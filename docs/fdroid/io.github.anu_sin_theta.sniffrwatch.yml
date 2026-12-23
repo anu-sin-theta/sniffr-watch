@@ -19,6 +19,10 @@ Builds:
     subdir: app
     gradle:
       - yes
+    scanignore:
+      - ml/models/link.bin
+    scandelete:
+      - ml/models/page.bin
 
 AllowedAPKSigningKeys: 97e145f6b24358729a5ea3031a334323b183d03251c6e54cd962347ed4cf614c
 

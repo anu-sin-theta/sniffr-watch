@@ -38,6 +38,7 @@ When it's time:
 1. Release a new version: raise `versionCode` and `versionName`, add `fastlane/.../changelogs/<versionCode>.txt`, tag it `app-vX.Y.Z` and upload `sniffr-watch-X.Y.Z.apk`.
 2. Update the version, full commit hash and current version in the recipe.
 3. Fork [fdroiddata](https://gitlab.com/fdroid/fdroiddata), put the recipe in `metadata/`, and open a merge request called "New app: Sniffr Watch".
-4. Fill in their checklist honestly, including how the app was made.
+4. Explain the scanner exception: `ml/models/link.bin` is the link model's weights, plain numbers and no code, made by the training code in `ml/`. `page.bin` isn't used by the app.
+5. Fill in their checklist honestly, including how the app was made.
 
 The app builds the same everywhere, so F-Droid can ship it with our own signature and people can switch between GitHub and F-Droid.
