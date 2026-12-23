@@ -1,0 +1,8 @@
+// Writes the answers the extension gives, so the app's tests can check it agrees.
+import fs from 'node:fs'; import { makePsl } from '../extension/core/psl.js'; import { makeLinkCheck } from '../extension/core/link.js'; import { fingerprint, parents } from '../extension/core/hash.js';
+const J = (f) => JSON.parse(fs.readFileSync(f)), psl = makePsl(J('extension/data/psl.json')), link = makeLinkCheck(J('ml/models/link.json'), new Int8Array(fs.readFileSync('ml/models/link.bin')), psl);
+const never = fs.readFileSync('feed/never.txt', 'utf8').split('\n').filter((l) => l && l[0] !== '#'), pick = (a, n) => a.filter((_, i) => i % Math.ceil(a.length / n) === 0);
+const made = ['paypal-secure-login.verify-account.top', 'sbi-kyc-update.xyz', 'a.b.evil.co.uk', 'netflix-billing.weebly.com', 'x.y.blogspot.com', 'amaz0n-support.shop', 'xn--pypal-4ve.com', 'hdfc-reward-points.online', 'login.microsoftonline.com', 'my.sbi.bank.in', 'incometax.gov.in', 'groups.example.org', 'free-gift-claim-now.click', 'dhl-parcel-fee.top', 'ck.city.kawasaki.jp', 'co.uk'];
+const hosts = [...made, ...pick(never, 250), ...pick(fs.readFileSync('ml/src/indian_sites.txt', 'utf8').split(/\s+/).filter(Boolean), 101)];
+const out = await Promise.all(hosts.map(async (h) => { const v = link(h); return { h, level: v.level, model: v.model ?? null, rule: v.rule ?? null, reasons: v.reasons, parents: parents(h, psl), fp: Buffer.from(await fingerprint(h)).toString('hex') }; }));
+fs.mkdirSync('app/src/test/resources', { recursive: true }); fs.writeFileSync('app/src/test/resources/answers.json', JSON.stringify(out)); console.log(out.length, 'sites', JSON.stringify(out.slice(0, 16).map((x) => [x.h, x.level])));

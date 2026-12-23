@@ -1,0 +1,15 @@
+Sniffr Watch checks links before you tap them.
+
+<b>What it does</b>
+* Watches new notifications for scam links, if you turn that on
+* Checks any link or message you paste or share to it
+* Can check links before they open in your browser
+* Shows where a short link goes without opening the site
+* Tells you what to do first if you already got scammed
+
+<b>Private by design</b>
+Links are checked on your phone with small built-in models and a public list of reported scam sites. Your messages are never saved or sent anywhere. No account, no ads, no tracking.
+
+The scam list and models are updated from GitHub every 6 hours.
+
+It misses some scams and can sometimes warn about a good site. No warning doesn't mean a link is safe.

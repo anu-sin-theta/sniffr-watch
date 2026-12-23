@@ -1,23 +1,36 @@
 <p align="center"><img src="extension/ui/dog.svg" width="200" alt="A robot dog unfolding from its armour"></p>
 <h1 align="center">Sniffr Watch</h1>
-<p align="center">A free browser extension that stops you before you open a scam link.</p>
+<p align="center">A free browser extension and Android app that stop you before you open a scam link.</p>
 
 ![Sniffr Watch stopping a reported scam site](docs/warning.png)
 
 ## What it does
 
-- **Stops scam sites before they open.** It checks a public list of about 490,000 reported sites, rebuilt every 6 hours.
+- **Stops scam sites before they open.** It checks a public list of about 500,000 reported sites, rebuilt every 6 hours.
 - **Spots new ones that aren't on any list yet.** Small models on your device look at the address and the page.
 - **Marks bad links in your chats and mail,** including WhatsApp Web, Telegram, Gmail, Outlook and Instagram.
 - **Checks a strange message for you.** Paste it in and Sniffr Watch checks its links.
 - **Helps if you already typed something.** It shows what to do first, including India's 1930 helpline.
 - **Works with your own AI if you want.** Add any OpenAI-style service in settings. It's off by default.
 
-No account, no ads, no tracking. Works in Chrome and Firefox.
+No account, no ads, no tracking. The extension works in Chrome and Firefox.
 
 <img src="docs/on-page.png" alt="A warning on a fake PayPal page: Wait, don't type anything here yet">
 
-## Try it
+## The Android app
+
+![The app waiting, sniffing a link, and stopping a reported scam site](docs/app.png)
+
+- **Watches your messages, if you let it.** It reads new notifications from apps like WhatsApp and SMS, checks their links on your phone, and warns you.
+- **Checks anything you paste or share to it.** You can also select text in any app and pick Sniffr Watch.
+- **Can check links before they open.** Good ones go straight to your browser. Bad ones stop at a warning.
+- **Shows where a short link goes** without contacting the site at the end.
+
+The models are built in, so it works offline from the first minute. It downloads the scam list and the newest models from GitHub when you first open it, then again every 6 hours. Your messages never leave your phone. It checks addresses only, not the page behind them, so the browser extension catches a bit more.
+
+**Install it:** get the APK from [Releases](https://github.com/anu-sin-theta/sniffr-watch/releases), open it on your phone (Android 8 or newer) and allow installs from your browser when asked. If Android says "Restricted setting" when you turn on the message guard, open App info, tap the three dots and choose **Allow restricted settings**.
+
+## Try the extension
 
 Sniffr Watch isn't on the stores yet. Get the zip for your browser from [Releases](https://github.com/anu-sin-theta/sniffr-watch/releases).
 
@@ -59,7 +72,8 @@ No warning doesn't mean a site is safe. Never share an OTP, PIN or password with
 | `feed/` | Builds the public scam list and shares the models every 6 hours with GitHub Actions |
 | `ml/` | Training code and the finished models |
 | `test/` | Unit tests, plus full runs in real Chrome and Firefox |
-| `app/` | Android app, coming later |
+| `app/` | The Android app, in Kotlin |
+| `fastlane/` | Text and pictures for the F-Droid page |
 
 ## Work on it
 
@@ -72,6 +86,13 @@ npm run test:firefox
 ```
 
 The browser tests need test copies of the browsers: `npx puppeteer browsers install chrome` and `npx puppeteer browsers install firefox`. For Firefox, also set `FIREFOX` to the path it prints.
+
+For the app you need JDK 21 and the Android SDK:
+
+```bash
+cd app
+./gradlew testDebugUnitTest assembleDebug
+```
 
 Sniffr Watch got a site wrong? [Tell us here](https://github.com/anu-sin-theta/sniffr-watch/issues/new?template=wrong-result.yml).
 
