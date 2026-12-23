@@ -1,0 +1,22 @@
+name: Scam list
+on:
+  schedule: [{ cron: '17 * * * *' }]
+  workflow_dispatch:
+  push: { branches: [main], paths: ['feed/**', 'extension/core/**', '.github/workflows/feed.yml'] }
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node feed/build.mjs site/v1 https://anu-sin-theta.github.io/khatka/v1/
+      - run: cp feed/page/* extension/icons/128.png site/
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

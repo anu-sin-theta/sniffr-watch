@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Khatka: scam link checker",
+  "short_name": "Khatka",
+  "version": "1.0.0",
+  "description": "Warns you about scam sites and scam links in your chats. Free, open source, no account, no tracking.",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Khatka", "default_popup": "ui/popup.html", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
+  "options_ui": { "page": "ui/options.html", "open_in_tab": true },
+  "permissions": ["storage", "alarms", "webNavigation", "contextMenus"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["content/collect.js", "content/guard.js"], "run_at": "document_idle" },
+    {
+      "matches": ["https://web.whatsapp.com/*", "https://web.telegram.org/*", "https://mail.google.com/*", "https://messages.google.com/*", "https://outlook.live.com/*", "https://outlook.office.com/*", "https://mail.yahoo.com/*", "https://www.facebook.com/*", "https://www.messenger.com/*", "https://www.instagram.com/*", "https://discord.com/*", "https://www.linkedin.com/*", "https://x.com/*"],
+      "js": ["content/chat.js"], "css": ["content/chat.css"], "run_at": "document_idle"
+    }
+  ]
+}

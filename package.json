@@ -1,0 +1,22 @@
+{
+  "name": "khatka",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "feed": "node feed/build.mjs",
+    "test": "node --test test/unit.test.mjs",
+    "test:chrome": "node test/browser.mjs chrome",
+    "test:firefox": "node test/browser.mjs firefox",
+    "lint": "web-ext lint -s dist/firefox"
+  },
+  "devDependencies": {
+    "puppeteer": "^26.3.0",
+    "web-ext": "^10.10.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

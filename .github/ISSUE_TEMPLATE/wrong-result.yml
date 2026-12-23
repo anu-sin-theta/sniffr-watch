@@ -1,0 +1,16 @@
+name: Khatka got a site wrong
+description: It warned about a good site, or missed a scam
+body:
+  - type: markdown
+    attributes: { value: "This page is public. Please don't paste passwords, phone numbers or private messages." }
+  - type: input
+    id: site
+    attributes: { label: Site, placeholder: example.com }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes: { label: What happened?, options: [It warned about a good site, It missed a scam] }
+    validations: { required: true }
+  - type: textarea
+    id: more
+    attributes: { label: Anything else that helps? }

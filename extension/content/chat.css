@@ -1,0 +1,4 @@
+a[data-khatka]{border-radius:3px;outline:2px solid #c8321f;outline-offset:2px}
+a[data-khatka]::after{content:"likely scam";display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;background:#c8321f;color:#fff;font:600 11px/1.5 system-ui,sans-serif;text-decoration:none;vertical-align:middle}
+a[data-khatka="caution"]{outline-color:#ffc53d}
+a[data-khatka="caution"]::after{content:"be careful";background:#ffc53d;color:#2a1a08}

@@ -1,0 +1,28 @@
+name: Tests
+on: { push: { branches: [main] }, pull_request: }
+permissions: { contents: read }
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+        env: { PUPPETEER_SKIP_DOWNLOAD: '1' }
+      - run: npm test && npm run build && npm run lint
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy: { fail-fast: false, matrix: { browser: [chrome, firefox] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+        env: { PUPPETEER_SKIP_DOWNLOAD: '1' }
+      - run: npx puppeteer browsers install ${{ matrix.browser }}
+      - run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
+      - run: |
+          if [ ${{ matrix.browser }} = firefox ]; then export FIREFOX=$(ls -d ~/.cache/puppeteer/firefox/*/firefox/firefox); fi
+          npm run test:${{ matrix.browser }}

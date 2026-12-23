@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khatka</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="../icons/32.png">
+<script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+<main>
+<div class="stack" id="site" aria-live="polite">
+  <h1 id="head">Checking…</h1>
+  <p class="host" id="host"></p>
+  <p class="dim" id="sub"></p>
+  <ul class="why" id="why"></ul>
+  <div class="row"><button id="ask" class="quiet" hidden>Ask my AI</button><button id="trust" class="quiet" hidden>I trust this site</button></div>
+  <p id="answer" hidden></p>
+</div>
+<form class="stack" id="form">
+  <label>Got a strange message? <span class="dim">Paste it here to check its links.</span><textarea id="text"></textarea></label>
+  <button>Check links</button>
+  <div id="results" aria-live="polite"></div>
+</form>
+<div class="row small"><a href="help.html" target="_blank">I think I got scammed</a><a id="report" target="_blank" rel="noreferrer">Report a mistake</a><a href="options.html" target="_blank">Settings</a></div>
+<p class="dim small" id="count" hidden></p>
+</main>
+</body>
+</html>

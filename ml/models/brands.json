@@ -1,0 +1,178 @@
+{
+ "paypal": [
+  "paypal.com",
+  "paypalobjects.com"
+ ],
+ "microsoft": [
+  "azure.com",
+  "bing.com",
+  "live.com",
+  "microsoft.com",
+  "microsoftonline.com",
+  "msn.com",
+  "office.com",
+  "outlook.com",
+  "sharepoint.com",
+  "windows.net"
+ ],
+ "office365": [
+  "microsoft.com",
+  "microsoftonline.com",
+  "office.com"
+ ],
+ "outlook": [
+  "live.com",
+  "microsoft.com",
+  "office.com",
+  "outlook.com"
+ ],
+ "google": [
+  "gmail.com",
+  "google.co.in",
+  "google.com",
+  "withgoogle.com",
+  "youtube.com"
+ ],
+ "gmail": [
+  "gmail.com",
+  "google.com"
+ ],
+ "facebook": [
+  "facebook.com",
+  "fb.com",
+  "messenger.com",
+  "meta.com"
+ ],
+ "instagram": [
+  "instagram.com"
+ ],
+ "whatsapp": [
+  "whatsapp.com"
+ ],
+ "telegram": [
+  "t.me",
+  "telegram.org"
+ ],
+ "netflix": [
+  "netflix.com"
+ ],
+ "amazon": [
+  "amazon.co.uk",
+  "amazon.com",
+  "amazon.de",
+  "amazon.in",
+  "aws.amazon.com"
+ ],
+ "apple": [
+  "apple.com",
+  "icloud.com"
+ ],
+ "icloud": [
+  "apple.com",
+  "icloud.com"
+ ],
+ "coinbase": [
+  "coinbase.com"
+ ],
+ "binance": [
+  "binance.com"
+ ],
+ "metamask": [
+  "metamask.io"
+ ],
+ "ledger": [
+  "ledger.com"
+ ],
+ "trezor": [
+  "trezor.io"
+ ],
+ "dhl": [
+  "dhl.com",
+  "dhl.de"
+ ],
+ "usps": [
+  "usps.com"
+ ],
+ "fedex": [
+  "fedex.com"
+ ],
+ "docusign": [
+  "docusign.com",
+  "docusign.net"
+ ],
+ "adobe": [
+  "adobe.com"
+ ],
+ "dropbox": [
+  "dropbox.com"
+ ],
+ "linkedin": [
+  "linkedin.com"
+ ],
+ "steam": [
+  "steamcommunity.com",
+  "steampowered.com"
+ ],
+ "roblox": [
+  "roblox.com"
+ ],
+ "booking": [
+  "booking.com"
+ ],
+ "hsbc": [
+  "hsbc.co.in",
+  "hsbc.co.uk",
+  "hsbc.com"
+ ],
+ "sbi": [
+  "bank.in",
+  "onlinesbi.sbi",
+  "sbi.co.in"
+ ],
+ "state bank of india": [
+  "bank.in",
+  "onlinesbi.sbi",
+  "sbi.co.in"
+ ],
+ "hdfc": [
+  "bank.in",
+  "hdfc.com",
+  "hdfcbank.com"
+ ],
+ "icici": [
+  "bank.in",
+  "icicibank.com"
+ ],
+ "axis bank": [
+  "axisbank.co.in",
+  "axisbank.com",
+  "bank.in"
+ ],
+ "kotak": [
+  "bank.in",
+  "kotak.bank.in",
+  "kotak.com"
+ ],
+ "paytm": [
+  "paytm.com"
+ ],
+ "phonepe": [
+  "phonepe.com"
+ ],
+ "aadhaar": [
+  "uidai.gov.in"
+ ],
+ "myntra": [
+  "myntra.com"
+ ],
+ "flipkart": [
+  "flipkart.com"
+ ],
+ "mygov": [
+  "my.gov.au",
+  "mygov.in"
+ ],
+ "bankid": [
+  "bankid.com"
+ ]
+}
