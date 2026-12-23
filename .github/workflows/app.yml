@@ -13,3 +13,6 @@ jobs:
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: ./gradlew testDebugUnitTest lintRelease assembleRelease --console=plain
         working-directory: app
+      # The unsigned app, to check that this Linux build matches the released one.
+      - uses: actions/upload-artifact@v7
+        with: { name: unsigned-apk, path: app/build/outputs/apk/release/*.apk, retention-days: 7 }

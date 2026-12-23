@@ -20,10 +20,24 @@ Run `npm run build`. The zips land in `dist/`.
 | `alarms` | List update every 6 hours |
 | `contextMenus` | "Check this link with Sniffr Watch" on right click |
 
-**Remote code:** none. It downloads only list data.
+**Remote code:** none. It downloads only list data. With live checks on, it also asks the public domain registry (RDAP) how old a suspicious site is, which sends that site's name.
 
 **Data to declare:** web history (live check, after consent) and website content (only when the user presses "Ask my AI"). Privacy policy: `PRIVACY.md` in this repo.
 
 ## Notes for reviewers
 - Firefox: `data_collection_permissions` requires nothing. `browsingActivity` and `websiteContent` are asked for when the user turns those features on.
 - The code is not minified. `scripts/build.mjs` only copies files and writes the manifest.
+
+## Pictures
+`docs/store/` has five 1280x800 screenshots and the 440x280 Chrome tile.
+
+## F-Droid
+The recipe is `docs/fdroid/io.github.anu_sin_theta.sniffrwatch.yml`. F-Droid wants apps to be developed in public for at least 6 months, or to already have users. The first public commit was 23 December 2026, so plan for late June 2027, or earlier if the app has clear users.
+
+When it's time:
+1. Release a new version: raise `versionCode` and `versionName`, add `fastlane/.../changelogs/<versionCode>.txt`, tag it `app-vX.Y.Z` and upload `sniffr-watch-X.Y.Z.apk`.
+2. Update the version, full commit hash and current version in the recipe.
+3. Fork [fdroiddata](https://gitlab.com/fdroid/fdroiddata), put the recipe in `metadata/`, and open a merge request called "New app: Sniffr Watch".
+4. Fill in their checklist honestly, including how the app was made.
+
+The app builds the same everywhere, so F-Droid can ship it with our own signature and people can switch between GitHub and F-Droid.
