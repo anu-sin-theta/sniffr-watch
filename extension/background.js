@@ -165,11 +165,11 @@ api.runtime.onMessage.addListener((m, sender, reply) => {
 });
 
 // ---- setup ----------------------------------------------------------------
-const hourly = () => api.alarms.create('sync', { periodInMinutes: 60, delayInMinutes: 60 });
+const schedule = () => api.alarms.create('sync', { periodInMinutes: 360, delayInMinutes: 360 }); // the list is rebuilt every 6 hours
 api.alarms.onAlarm.addListener((a) => { if (a.name === 'sync') quiet(sync()); });
-api.runtime.onStartup.addListener(() => { hourly(); quiet(sync()); });
+api.runtime.onStartup.addListener(() => { schedule(); quiet(sync()); });
 api.runtime.onInstalled.addListener(async ({ reason }) => {
-  hourly();
+  schedule();
   api.contextMenus?.create({ id: 'check', title: 'Check this link with Sniffr Watch', contexts: ['link'] }, () => void api.runtime.lastError);
   if (reason === 'install') await api.tabs.create({ url: self('ui/welcome.html') });
   quiet(sync());

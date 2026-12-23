@@ -27,7 +27,7 @@ export function makeLinkCheck(meta, weights, psl) {
   };
   const rule = (host, brand) => 2 * !!brand + words.test(host) + risky.test(host) + (host.split('-').length > 2) + 0.5 * psl.isShared(host);
 
-  const known = (host) => TRUSTED_ENDINGS.test(host) || (!psl.isShared(host) && allow.has(psl.icannReg(host)));
+  const known = (host) => TRUSTED_ENDINGS.test(host) || allow.has(psl.icannReg(host)) && (host === psl.icannReg(host) || !psl.isShared(host));
 
   return (rawHost) => {
     const host = cleanHost(rawHost);
@@ -40,7 +40,7 @@ export function makeLinkCheck(meta, weights, psl) {
       if (brand && (brand.length > 4 || host.split(/[.-]/).includes(brand))) reasons.push(`The address uses the name ${pretty(brand)}, but it isn’t one of the official ${pretty(brand)} sites we know.`);
       if (m > t.medium.model) reasons.push('The address is written like ones scammers use.');
       if (risky.test(host)) reasons.push(`Scammers often use addresses ending in ${host.match(risky)[0]}`);
-      if (psl.isShared(host)) reasons.push('It sits on free hosting, where anyone can put up a page.');
+      if (psl.isShared(host)) reasons.push('It sits on a service where anyone can put up a page.');
       if (!reasons.length) reasons.push('Several parts of the address look unusual.');
     }
     return { level, reasons, model: m, rule: r };

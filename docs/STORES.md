@@ -17,7 +17,7 @@ Run `npm run build`. The zips land in `dist/`.
 | Access to all http and https sites | A scam can be on any site, so each one has to be checked |
 | `webNavigation` | To check a site, and any redirect, as it opens |
 | `storage` | Settings and trusted sites |
-| `alarms` | Hourly list update |
+| `alarms` | List update every 6 hours |
 | `contextMenus` | "Check this link with Sniffr Watch" on right click |
 
 **Remote code:** none. It downloads only list data.

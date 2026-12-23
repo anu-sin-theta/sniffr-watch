@@ -1,6 +1,7 @@
-// Builds the public scam list. Runs every hour on GitHub. No dependencies.
+// Builds the public scam list. Runs every 6 hours on GitHub. No dependencies.
 // node feed/build.mjs [outDir] [previousListUrl]
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { makePsl, cleanHost, isIp } from '../extension/core/psl.js';
 import { fingerprint, shardOf, has, SIZE } from '../extension/core/hash.js';
 
@@ -83,6 +84,15 @@ fs.mkdirSync(`${out}/s`, { recursive: true });
 shards.forEach((s, i) => fs.writeFileSync(`${out}/s/${i.toString(16).padStart(3, '0')}.bin`, Buffer.concat(s)));
 fs.writeFileSync(`${out}/all.bin`, all);
 fs.writeFileSync(`${out}/recent.bin`, Buffer.concat(recent));
+// The app gets new models from here. The checksums let it refuse a broken download.
+const repo = (f) => new URL(`../${f}`, import.meta.url), files = {};
+fs.mkdirSync(`${out}/models`, { recursive: true });
+for (const f of ['ml/models/link.json', 'ml/models/link.bin', 'extension/data/psl.json']) {
+  const name = f.split('/').pop(), body = fs.readFileSync(repo(f));
+  fs.writeFileSync(`${out}/models/${name}`, body);
+  files[name] = { size: body.length, sha256: createHash('sha256').update(body).digest('hex') };
+}
+fs.writeFileSync(`${out}/models/index.json`, JSON.stringify({ format: 1, files }, null, 1));
 const info = { built: new Date().toISOString(), sites: uniq.length, added, recent: recent.length / 2, sources: sources.sort((a, b) => b.sites - a.sites) };
 fs.writeFileSync(`${out}/info.json`, JSON.stringify(info, null, 1));
 console.log(JSON.stringify(info));

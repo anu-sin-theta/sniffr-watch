@@ -1,6 +1,6 @@
 // Asks the public scam list about a site. Two ways:
 //   live     - fetch only the small file this site's fingerprint falls in (needs the user's yes)
-//   download - keep a copy of the whole list here, refreshed weekly, plus new entries every hour
+//   download - keep a copy of the whole list here, refreshed weekly, plus new entries every 6 hours
 import { FEED } from '../config.js';
 import { fingerprint, shardOf, has, parents, SIZE } from './hash.js';
 import { settings } from './store.js';

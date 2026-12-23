@@ -6,7 +6,7 @@
 
 ## What it does
 
-- **Stops scam sites before they open.** It checks a public list of about 490,000 reported sites, rebuilt about every hour.
+- **Stops scam sites before they open.** It checks a public list of about 490,000 reported sites, rebuilt every 6 hours.
 - **Spots new ones that aren't on any list yet.** Small models on your device look at the address and the page.
 - **Marks bad links in your chats and mail,** including WhatsApp Web, Telegram, Gmail, Outlook and Instagram.
 - **Checks a strange message for you.** Paste it in and Sniffr Watch checks its links.
@@ -56,7 +56,7 @@ No warning doesn't mean a site is safe. Never share an OTP, PIN or password with
 | Folder | What |
 |---|---|
 | `extension/` | The browser extension |
-| `feed/` | Builds the public scam list every hour with GitHub Actions |
+| `feed/` | Builds the public scam list and shares the models every 6 hours with GitHub Actions |
 | `ml/` | Training code and the finished models |
 | `test/` | Unit tests, plus full runs in real Chrome and Firefox |
 | `app/` | Android app, coming later |

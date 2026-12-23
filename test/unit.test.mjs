@@ -22,6 +22,10 @@ test('known Indian sites get no warning', () => {
   const bad = fs.readFileSync('ml/src/indian_sites.txt', 'utf8').split(/\s+/).filter(Boolean).filter((h) => ['danger', 'caution'].includes(link(h).level));
   assert.deepEqual(bad, []);
 });
+test('a scam page on a popular free host is not trusted because of the host', () => {
+  for (const h of ['netflix-billing.weebly.com', 'help-ledger.teachable.com', 'x.mybluehost.me']) assert.notEqual(link(h).level, 'known', h);
+  assert.equal(link('weebly.com').level, 'known'); assert.deepEqual(parents('a.weebly.com', psl), ['a.weebly.com']);
+});
 test('a fake brand address gets a warning and says why', () => {
   const v = link('paypal-secure-login.verify-account.top'); assert.equal(v.level, 'danger'); assert.match(v.reasons.join(), /PayPal/);
 });
