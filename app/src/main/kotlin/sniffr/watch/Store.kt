@@ -29,7 +29,8 @@ class Store private constructor(private val c: Context) {
     }
     private fun tools(): Tools = tools ?: synchronized(this) {
         tools ?: run {
-            val set = prefs.getString("models", null)?.let { File(dir, it) }
+            // After an app update, the models inside it are newer than the ones downloaded before it.
+            val set = prefs.getString("models", null)?.takeIf { prefs.getInt("modelsFor", 0) == BuildConfig.VERSION_CODE }?.let { File(dir, it) }
             val t = set?.let { f -> runCatching { build { File(f, it).readBytes() } }.getOrNull() } ?: build { c.assets.open(it).use { s -> s.readBytes() } }
             tools = t
             t
@@ -73,7 +74,7 @@ class Store private constructor(private val c: Context) {
         if (index.getInt("format") == 1) {
             val files = index.getJSONObject("files")
             val id = "m-" + sha(files.toString().toByteArray()).take(16)
-            if (prefs.getString("models", null) != id) {
+            if (prefs.getString("models", null) != id || prefs.getInt("modelsFor", 0) != BuildConfig.VERSION_CODE) {
                 val got = MODEL_FILES.associateWith { n ->
                     val f = files.getJSONObject(n)
                     get("models/$n", 5_000_000).also { check(it.size == f.getInt("size") && sha(it) == f.getString("sha256")) { "A model download was damaged" } }
@@ -81,7 +82,7 @@ class Store private constructor(private val c: Context) {
                 val t = build { got.getValue(it) }
                 val d = File(dir, id).apply { mkdirs() }
                 got.forEach { (n, b) -> File(d, n).writeBytes(b) }
-                prefs.edit().putString("models", id).commit()
+                prefs.edit().putString("models", id).putInt("modelsFor", BuildConfig.VERSION_CODE).commit()
                 tools = t
                 dir.listFiles { f -> f.name.startsWith("m-") && f.name != id }?.forEach { it.deleteRecursively() }
             }
