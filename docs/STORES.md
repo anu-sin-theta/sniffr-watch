@@ -41,4 +41,4 @@ When it's time:
 4. Explain the scanner exception: `ml/models/link.bin` is the link model's weights, plain numbers and no code, made by the training code in `ml/`. `page.bin` isn't used by the app.
 5. Fill in their checklist honestly, including how the app was made.
 
-F-Droid can ship the app with our own signature, so people can switch between GitHub and F-Droid, but only if their build matches ours exactly. `app/gradle.properties` fixes the CPU count for that reason. Version 1.0.0 was built before this and won't match, so submit a newer one. Before each release, compare the APK with the `unsigned-apk` file from the App workflow.
+F-Droid can ship the app with our own signature, so people can switch between GitHub and F-Droid, but only if their build matches ours exactly. `app/gradle.properties` fixes the CPU count for that reason. Version 1.0.0 was built before this and won't match. 1.0.1 and newer do. Before each release, compare the APK with the `unsigned-apk` file from the App workflow.
