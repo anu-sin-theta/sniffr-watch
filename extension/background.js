@@ -32,7 +32,7 @@ async function checkHost(raw) {
   const { psl, link } = await ready(), l = link(host);
   if (l.level === 'known') return { host, level: 'known', reasons: [] };
   const { listed, checked } = await onList(host, psl);
-  const v = { host, level: listed ? 'danger' : l.level, listed, checked, reasons: listed ? ['It is on a public list of reported scam sites.', ...l.reasons] : l.reasons };
+  const v = { host, fake: l.fake, level: listed ? 'danger' : l.level, listed, checked, reasons: listed ? ['It is on a public list of reported scam sites.', ...l.reasons] : l.reasons };
   if (checked) { if (recent.size > 500) recent.clear(); recent.set(host, { at: Date.now(), v }); }
   return v;
 }
@@ -91,14 +91,14 @@ async function checkPage(page, tabId) {
   if (p.brand) reasons.push(`The page calls itself ${pretty(p.brand)}, but this isn’t one of the official ${pretty(p.brand)} sites we know.`);
   if (p.level !== 'none') reasons.push('The page is built and worded like known scam pages.');
   // Only look up the age when something already seems off, and only if they said yes to live checks.
-  const odd = v.level === 'caution' || p.level !== 'none' || (p.brand && p.asks) || p.copies;
+  const odd = v.level === 'caution' || p.level !== 'none' || (p.brand && p.asks) || (v.fake && p.login);
   let young = false;
   if (odd && (await settings()).live && !psl.isShared(v.host)) {
     const days = await ageInDays(psl.icannReg(v.host) || v.host);
     if (days !== null && days < 90) { young = true; reasons.push(days < 2 ? 'The site was registered in the last two days.' : `The site is only ${days} days old.`); }
   }
   // The page model alone gets real sites wrong too often, so it needs a second sign before we interrupt.
-  const signs = (v.level === 'caution') + (p.level !== 'none') + !!(p.brand && p.asks) + young + 2 * p.copies;
+  const signs = (v.level === 'caution') + (p.level !== 'none') + !!(p.brand && p.asks) + young + !!(v.fake && p.login); // QR code scams have no password box, so a login page is enough here
   const level = signs >= 2 ? 'caution' : v.level;
   const note = signs === 1 && v.level === 'ok';
   await show(tabId, { ...v, level, note, reasons, url: page.url });

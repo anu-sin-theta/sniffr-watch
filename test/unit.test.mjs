@@ -41,3 +41,10 @@ test('local addresses are left alone', () => { for (const h of ['localhost', '19
 test('every chat and mail site we mark links on is known, so its pages are never read', () => {
   for (const m of J('extension/manifest.base.json').content_scripts[1].matches) assert.equal(link(new URL(m.replace('*', '')).hostname).level, 'known', m);
 });
+test('spots a famous name on someone else’s site, for any brand', () => {
+  for (const h of ['coinbaserescue.com', 'mail.coinbaseguard.com', 'scotiaonline-preventfraud-scotiabank.com', 'customersupport-bankofamerica.com']) assert.equal(link(h).level, 'danger', h);
+  for (const h of ['hii-whatsappt.com', 'my-0utlook.net', 'login-revolut.app']) assert.notEqual(link(h).level, 'ok', h);
+});
+test('leaves real sites with those names alone', () => {
+  for (const h of ['amazon.se', 'tripadvisor.fr', 'mastercardservices.com', 'revolutionparts.io', 'alicloudapi.com', 'gitkraken.com', 'patriotledger.com', 'bitdefender.de']) assert.ok(['ok', 'known'].includes(link(h).level), h);
+});

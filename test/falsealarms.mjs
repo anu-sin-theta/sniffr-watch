@@ -9,7 +9,7 @@ for (const set of ['web', 'indian']) {
     if (l.level === 'known') continue;
     if ((await Promise.all(parents(h, psl).map(fingerprint))).some((f) => has(list, f))) { out.listed.push(h); continue; }
     if (l.level === 'danger') { out.stopped.push(h); continue; }
-    const p = score(page); if ((l.level === 'caution') + (p.level !== 'none') + !!(p.brand && p.asks) + 2 * p.copies >= 2) out.banner.push(`${h} (${page.title.slice(0, 40)})`);
+    const p = score(page); if ((l.level === 'caution') + (p.level !== 'none') + !!(p.brand && p.asks) + !!(l.fake && p.login) >= 2) out.banner.push(`${h} (${page.title.slice(0, 40)})`);
   }
   console.log(set, hosts.size, 'pages', JSON.stringify(out, null, 1));
 }

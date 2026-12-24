@@ -47,6 +47,9 @@ data class Verdict(val host: String, val level: Level, val reasons: List<String>
 class LinkCheck(meta: JSONObject, private val weights: ByteArray, private val psl: Psl) {
     private val allow = meta.getJSONArray("allow").strings().toHashSet()
     private val brands = meta.getJSONArray("brands").strings()
+    private val names = meta.optJSONArray("names")?.strings().orEmpty()
+    private val real = meta.optJSONArray("real")?.strings().orEmpty().toHashSet()
+    private val lures = meta.optString("lures").takeIf { it.isNotEmpty() }?.let(::Regex)
     private val words = Regex(meta.getString("words"))
     private val risky = Regex(meta.getString("risky_tlds"))
     private val ngrams = meta.getJSONArray("ngrams").let { a -> IntArray(a.length()) { a.getInt(it) } }
@@ -74,8 +77,25 @@ class LinkCheck(meta: JSONObject, private val weights: ByteArray, private val ps
         return seen.sumOf { weights[it].toInt() } * scale / sqrt(max(seen.size, 1).toDouble()) + bias
     }
 
+    private fun plain(s: String) = s.replace("-", "").replace('0', 'o').replace('1', 'l')
+
+    /** Finds a famous name in the address. A name listed as "!name" must start a word. Same as copiedName in link.js. */
+    private fun copiedName(host: String): String? = names.firstOrNull { n ->
+        if (n[0] == '!') host.split('.').any { l -> val w = l.split('-'); w.indices.any { i -> plain(w.drop(i).joinToString("")).startsWith(n.substring(1)) } }
+        else n in plain(host)
+    }?.removePrefix("!")
+
+    /** A famous name on a site that isn't one of the real ones. */
+    private fun fake(host: String): String? {
+        val r = psl.icannReg(host) ?: host
+        val shared = psl.isShared(host)
+        if (r in real && !shared) return null
+        val n = copiedName(host) ?: return null
+        return if (plain(r.substringBefore('.')) == n && !shared && !risky.containsMatchIn(host)) null else n // probably the brand's own site in another country
+    }
+
     private fun brandIn(host: String): String? {
-        val z = host.replace("-", "").replace('0', 'o').replace('1', 'l')
+        val z = plain(host)
         return brands.firstOrNull { it in z }
     }
 
@@ -94,11 +114,14 @@ class LinkCheck(meta: JSONObject, private val weights: ByteArray, private val ps
         if (known(host)) return Verdict(host, Level.KNOWN)
         val r = rule(host)
         val m = model(host)
-        val level = if (r > highRule || m > highModel) Level.DANGER else if (r > midRule || m > midModel) Level.CAUTION else Level.OK
+        val f = fake(host)
+        val rest = if (f == null) "" else plain(host).replaceFirst(f, " ")
+        val lured = f != null && (m > midModel || (!psl.isShared(host) && (words.containsMatchIn(rest) || lures?.containsMatchIn(rest) == true || risky.containsMatchIn(host))))
+        val level = if (r > highRule || m > highModel || lured) Level.DANGER else if (r > midRule || m > midModel || f != null) Level.CAUTION else Level.OK
         val why = mutableListOf<String>()
         if (level != Level.OK) {
-            val b = brandIn(host)
-            if (b != null && (b.length > 4 || b in host.split('.', '-'))) why += "The address uses the name ${pretty(b)}, but it isn’t one of the official ${pretty(b)} sites we know."
+            val b = f ?: brandIn(host)
+            if (b != null && (f != null || b.length > 4 || b in host.split('.', '-'))) why += "The address uses the name ${pretty(b)}, but it isn’t one of the official ${pretty(b)} sites we know."
             if (m > midModel) why += "The address is written like ones scammers use."
             risky.find(host)?.let { why += "Scammers often use addresses ending in ${it.value}" }
             if (psl.isShared(host)) why += "It sits on a service where anyone can put up a page."
@@ -109,7 +132,7 @@ class LinkCheck(meta: JSONObject, private val weights: ByteArray, private val ps
 
     companion object {
         private val TRUSTED = Regex("\\.(bank|gov|nic)\\.in$")
-        private val NAMES = "PayPal WhatsApp LinkedIn DocuSign MetaMask PhonePe FedEx DHL USPS UPS HSBC SBI HDFC ICICI iCloud KuCoin OpenSea TrustWallet BankID MyGov AxisBank".split(' ').associateBy { it.lowercase() }
+        private val NAMES = "PayPal WhatsApp LinkedIn DocuSign MetaMask PhonePe FedEx DHL USPS UPS HSBC SBI HDFC ICICI iCloud KuCoin OpenSea TrustWallet BankID MyGov AxisBank YouTube TikTok OpenAI ChatGPT OneDrive SharePoint GoDaddy McAfee AliExpress PlayStation NatWest CoinMarketCap CoinGecko PancakeSwap WalletConnect HDFCBank ICICIBank IRCTC EPFIndia UIDAI".split(' ').associateBy { it.lowercase() }
         fun pretty(b: String) = NAMES[b] ?: b.replaceFirstChar { it.uppercase() }
     }
 }

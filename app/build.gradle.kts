@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.anu_sin_theta.sniffrwatch"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         buildConfigField("String", "FEED", "\"${findProperty("feed") ?: "https://anu-sin-theta.github.io/sniffr-watch/v1/"}\"")
     }
     if (signing.isNotEmpty()) signingConfigs.create("release") {

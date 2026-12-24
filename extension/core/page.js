@@ -51,9 +51,7 @@ export function makePageCheck(meta, weights, own, psl) {
       noindex: p.noindex,
     };
     const brand = inTitle.find((b) => !isOwn(b))?.name;
-    // The page says it is a brand, the address imitates that brand, and it wants a login. QR code scams have no password box.
-    let host = ''; try { host = new URL(p.url).hostname.replaceAll('-', '').replaceAll('0', 'o').replaceAll('1', 'l'); } catch { /* no address */ }
-    return { f, brand, copies: !!brand && brand.length > 5 && host.includes(brand) && signIn.test(p.title + ' ' + cut(p.text, 1500)) };
+    return { f, brand, login: signIn.test(`${p.title} ${cut(p.text, 1500)}`) };
   };
 
   const buckets = (p) => {
@@ -68,10 +66,10 @@ export function makePageCheck(meta, weights, own, psl) {
   const walk = (n, x) => { while (Array.isArray(n)) n = x[n[0]] <= n[1] ? n[2] : n[3]; return n; };
 
   return (p) => {
-    const { f, brand, copies } = features(p), b = buckets(p);
+    const { f, brand, login } = features(p), b = buckets(p);
     const w = (b.reduce((a, j) => a + weights[j], 0) * meta.scale) / Math.sqrt(Math.max(b.length, 1)) + meta.bias;
     const x = [w, ...meta.features.slice(1).map((k) => Number(f[k]))];
     const score = meta.trees.reduce((a, t) => a + walk(t, x), 0), t = meta.thresholds;
-    return { score, features: x, brand, copies, asks: f.password || f.secret_in, level: score > t.high ? 'high' : score > t.medium ? 'medium' : 'none' };
+    return { score, features: x, brand, login: login || f.password || f.secret_in, asks: f.password || f.secret_in, level: score > t.high ? 'high' : score > t.medium ? 'medium' : 'none' };
   };
 }

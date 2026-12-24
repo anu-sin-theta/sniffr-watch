@@ -42,7 +42,7 @@ Sniffr Watch isn't on the stores yet. Get the zip for your browser from [Release
 
 1. **Known site?** Popular and official sites are let through.
 2. **On the scam list?** Then it's stopped.
-3. **Strange address?** Simple brand rules and a 256 KB model score it. A very bad score is stopped too.
+3. **Strange address?** A check for about 140 famous names on sites that aren't theirs, plus a 256 KB model, score it. A very bad score is stopped too.
 4. **Strange page?** A 64 KB model looks at the words and forms. It needs a second warning sign before it interrupts you, such as a brand name on the wrong site or a site that is only days old.
 
 ### Checking one link without telling anyone
@@ -55,12 +55,12 @@ You can also keep the whole list on your device (about 2.5 MB), so nothing about
 
 | Test | Result |
 |---|---|
-| Fresh scam sites caught by the address check alone, without the list | 53% stopped, 66% at least marked |
+| Fresh scam sites caught by the address check alone, without the list | 64% stopped, 86% at least marked |
 | Ordinary sites wrongly stopped by the address check | about 1 in 1,400 |
 | Real pages that got a warning, out of 1,284 | 0 |
 | Real Indian bank, government and brand sites flagged, out of 101 | 0 |
 
-**Take these with some salt.** Most of the 1,284 pages also helped train the page model, and the Indian sites are on the known list, so both of those numbers look better than real life will. The fresh scam sites came from one feed that leans towards brand names in the address. The full numbers and weak spots are in [ml/README.md](ml/README.md).
+**Take these with some salt.** Most of the 1,284 pages also helped train the page model, and the Indian sites are on the known list, so both of those numbers look better than real life will. The 744 fresh scam sites came from one feed that leans towards brand names in the address. On a much wider mix of 35,559 scam sites, the address check stops 33% and marks another 15%, so the scam list still does a lot of the work. The full numbers and weak spots are in [ml/README.md](ml/README.md).
 
 No warning doesn't mean a site is safe. Never share an OTP, PIN or password with someone who contacted you first.
 

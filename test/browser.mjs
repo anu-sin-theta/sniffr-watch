@@ -6,6 +6,7 @@ const [kind, shots] = process.argv.slice(2), port = kind === 'chrome' ? 8123 : 8
 const PAGES = {
   'reported-scam-site.example': '<title>Prize</title><h1>You won</h1>',
   'quiet-garden-club.example': '<title>Garden club</title><h1>Welcome</h1><p>We meet on Sundays to talk about roses and tomatoes.</p><a href="/about">About</a>',
+  'coinbaserescue.example': '<title>Hi</title>',
   'nimbus-files.example': '<title>PayPal - Log in to your account</title><h1>PayPal</h1><p>Your account has been limited. Confirm your identity to restore access.</p><form action=""><input type="email" name="email" placeholder="Email"><input type="password" name="pass" placeholder="Password"><button>Log In</button></form><a href="#">Help</a><a href="#">Contact</a>',
   'jumps-away.example': null,
   'my-chat-app.example': '<title>Chat</title><p>Your parcel is held <a id="bad" href="http://reported-scam-site.example/pay">http://reported-scam-site.example/pay</a></p><p>Join us <a id="good" href="http://quiet-garden-club.example/">garden club</a></p>',
@@ -52,6 +53,7 @@ try {
   await p.go('http://jumps-away.example/'); await warned(); ok('a redirect to a listed site is stopped');
 
   await p.go('http://ilpvgs.hii-whatsappt.com/'); assert.equal(await warned(), 'ilpvgs.hii-whatsappt.com'); ok('a fake WhatsApp address is stopped');
+  await p.go('http://coinbaserescue.example/'); assert.equal(await warned(), 'coinbaserescue.example'); ok('so is a fake of another brand');
   await p.go('http://hii-whatsappt.com/'); await until(() => has(p, 'html > div'), 'WhatsApp page warning'); ok('a fake WhatsApp QR login gets a warning, with no password box on it');
   // The real popup, not the page in a tab: it opens tiny and must grow to its full width.
   await p.go('http://quiet-garden-club.example/'); await wait(800);

@@ -1,0 +1,7 @@
+# Famous names scammers copy. One per line, lower case, no dashes. A name in front of "!" must start a word, because it also turns up inside others.
+paypal microsoft office365 !outlook google facebook instagram whatsapp telegram netflix amazon !icloud coinbase binance metamask !ledger !trezor santander axisbank phonepe roblox discord linkedin docusign dropbox bet365 kucoin opensea uniswap trustwallet wellsfargo
+bankofamerica scotiabank capitalone americanexpress citibank barclays natwest !lloyds halifaxbank monzobank !revolut westpac commbank bankofbaroda kotakbank indusind canarabank statebankof yesbank idfcfirst hdfcbank icicibank onlinesbi bajajfinserv razorpay mobikwik flipkart myntra meesho paytm
+rakuten alibaba aliexpress mercadolibre mercadopago walmart !costco shopify spotify !youtube twitter tiktok snapchat steamcommunity steampowered epicgames playstation nintendo
+onedrive sharepoint mcafee bitdefender godaddy cloudflare hotmail comcast xfinity verizon !tmobile vodafone telstra airtel indiapost delhivery bluedart
+bitfinex bitstamp pancakeswap phantomwallet walletconnect robinhood coinmarketcap coingecko solflare rabbywallet
+royalmail canadapost australiapost !laposte !impots disneyplus !openai chatgpt anthropic !zelle !venmo cashapp creditagricole bnpparibas societegenerale boursorama intesasanpaolo unicredit posteitaliane bancolombia bradesco nubank caixabank sparkasse commerzbank rabobank postfinance mastercard !airbnb !expedia !tripadvisor uidai aadhaar epfindia irctc incometax parivahan

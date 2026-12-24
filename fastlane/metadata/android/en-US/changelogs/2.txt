@@ -1,0 +1,1 @@
+Catches fakes of many more well-known brands, like banks, crypto and delivery companies.
