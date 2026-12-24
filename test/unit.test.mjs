@@ -39,5 +39,5 @@ test('AI address must be secure or on this computer', () => {
 });
 test('local addresses are left alone', () => { for (const h of ['localhost', '192.168.1.1', '10.0.0.2', 'nas.local']) assert.ok(isLocal(h)); assert.ok(!isLocal('example.com')); assert.ok(!isLocal('8.8.8.8')); });
 test('every chat and mail site we mark links on is known, so its pages are never read', () => {
-  for (const m of J('extension/manifest.json').content_scripts[1].matches) assert.equal(link(new URL(m.replace('*', '')).hostname).level, 'known', m);
+  for (const m of J('extension/manifest.base.json').content_scripts[1].matches) assert.equal(link(new URL(m.replace('*', '')).hostname).level, 'known', m);
 });

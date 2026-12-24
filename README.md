@@ -34,7 +34,7 @@ The models are built in, so it works offline from the first minute. It downloads
 
 Sniffr Watch isn't on the stores yet. Get the zip for your browser from [Releases](https://github.com/anu-sin-theta/sniffr-watch/releases).
 
-**Chrome, Edge, Brave:** unzip it, open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick the folder.
+**Chrome, Edge, Brave:** unzip it, open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick the folder. If you build it yourself, pick `dist/chrome`, not `extension`.
 
 **Firefox 140 or newer:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick the zip. Firefox removes it when you close the browser, until it's on the Firefox store.
 

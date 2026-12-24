@@ -22,7 +22,8 @@ section{display:grid;gap:14px;padding-top:24px;border-top:1px solid var(--line)}
 .result{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:4px}
 /* popup */
 .popup{width:340px}.popup main{padding:16px;gap:16px}.popup h1{font-size:21px}.popup button{padding:9px 13px;font-size:14px}.popup textarea{height:62px;resize:vertical}
-@media(max-width:420px){.popup{width:auto}}
+/* Phones show the popup as a full page. Desktop popups start out tiny, so the size of the window can't decide this. */
+@media(hover:none) and (pointer:coarse){.popup{width:auto;min-width:320px}}
 /* warning */
 .stop{--brand:#a78bfa;--on:#0d0b14;background:#0d0b14;color:#fff}.stop main{padding-top:6vh}.stop h1{font-size:clamp(32px,6vw,46px)}.stop .dim,.stop button.link{color:#c3bbd8}.stop .quiet{color:#fff;box-shadow:inset 0 0 0 1.5px #6b5c94}.stop .host{color:#ff7a8e}
 .dog{width:168px;height:168px;display:block;margin-left:-14px}.popup .dog{width:64px;height:64px;margin:0}.popup .top{display:flex;gap:12px;align-items:center}

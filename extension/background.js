@@ -54,7 +54,10 @@ async function visit(tabId, url) {
   const u = toHttp(url);
   latest.set(tabId, url);
   if (!u) return;
-  const v = await checkHost(u.hostname);
+  const v = await checkHost(u.hostname).catch((e) => {
+    quiet(Promise.all([api.action.setBadgeText({ tabId, text: 'off' }), api.action.setBadgeBackgroundColor({ tabId, color: '#6b6b76' })])); // never fail silently
+    throw e;
+  });
   if (latest.get(tabId) !== url) return; // they already moved on
   await show(tabId, { ...v, url });
   if (v.level === 'danger') await block(tabId, url, v);
@@ -88,14 +91,14 @@ async function checkPage(page, tabId) {
   if (p.brand) reasons.push(`The page calls itself ${pretty(p.brand)}, but this isn’t one of the official ${pretty(p.brand)} sites we know.`);
   if (p.level !== 'none') reasons.push('The page is built and worded like known scam pages.');
   // Only look up the age when something already seems off, and only if they said yes to live checks.
-  const odd = v.level === 'caution' || p.level !== 'none' || (p.brand && p.asks);
+  const odd = v.level === 'caution' || p.level !== 'none' || (p.brand && p.asks) || p.copies;
   let young = false;
   if (odd && (await settings()).live && !psl.isShared(v.host)) {
     const days = await ageInDays(psl.icannReg(v.host) || v.host);
     if (days !== null && days < 90) { young = true; reasons.push(days < 2 ? 'The site was registered in the last two days.' : `The site is only ${days} days old.`); }
   }
   // The page model alone gets real sites wrong too often, so it needs a second sign before we interrupt.
-  const signs = (v.level === 'caution') + (p.level !== 'none') + !!(p.brand && p.asks) + young;
+  const signs = (v.level === 'caution') + (p.level !== 'none') + !!(p.brand && p.asks) + young + 2 * p.copies;
   const level = signs >= 2 ? 'caution' : v.level;
   const note = signs === 1 && v.level === 'ok';
   await show(tabId, { ...v, level, note, reasons, url: page.url });
@@ -173,5 +176,6 @@ api.runtime.onInstalled.addListener(async ({ reason }) => {
   api.contextMenus?.create({ id: 'check', title: 'Check this link with Sniffr Watch', contexts: ['link'] }, () => void api.runtime.lastError);
   if (reason === 'install') await api.tabs.create({ url: self('ui/welcome.html') });
   quiet(sync());
+  for (const t of await api.tabs.query({})) if (t.url) quiet(visit(t.id, t.url)); // sites that were already open
 });
 api.contextMenus?.onClicked.addListener((i) => { if (i.menuItemId === 'check') api.tabs.create({ url: self(`ui/check.html#${encodeURIComponent(i.linkUrl)}`) }); });

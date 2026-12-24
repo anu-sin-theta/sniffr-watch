@@ -10,6 +10,7 @@ const PAGES = {
   'jumps-away.example': null,
   'my-chat-app.example': '<title>Chat</title><p>Your parcel is held <a id="bad" href="http://reported-scam-site.example/pay">http://reported-scam-site.example/pay</a></p><p>Join us <a id="good" href="http://quiet-garden-club.example/">garden club</a></p>',
 };
+PAGES['ilpvgs.hii-whatsappt.com'] = PAGES['hii-whatsappt.com'] = '<title>WhatsApp Web</title><h1>Log in to WhatsApp Web</h1><p>Open WhatsApp on your phone. Tap Linked devices, then Link a device. Point your phone at this screen to scan the QR code.</p>';
 PAGES['sample.bank.in'] = PAGES['nimbus-files.example'];
 const fp = Buffer.from(await fingerprint('reported-scam-site.example')), rows = [fp];
 for (let i = 0; i < 2000; i++) rows.push(Buffer.from(await fingerprint(`filler${i}.example`)));
@@ -49,6 +50,15 @@ try {
   await p.go('http://reported-scam-site.example/win'); assert.equal(await warned(), 'reported-scam-site.example'); ok('a listed site is stopped'); await shot(p, 'warning');
   await p.go('http://quiet-garden-club.example/'); await wait(1200); assert.equal(new URL(await p.url()).hostname, 'quiet-garden-club.example'); assert.ok(!(await has(p, 'html > div'))); ok('an ordinary site opens with no warning');
   await p.go('http://jumps-away.example/'); await warned(); ok('a redirect to a listed site is stopped');
+
+  await p.go('http://ilpvgs.hii-whatsappt.com/'); assert.equal(await warned(), 'ilpvgs.hii-whatsappt.com'); ok('a fake WhatsApp address is stopped');
+  await p.go('http://hii-whatsappt.com/'); await until(() => has(p, 'html > div'), 'WhatsApp page warning'); ok('a fake WhatsApp QR login gets a warning, with no password box on it');
+  // The real popup, not the page in a tab: it opens tiny and must grow to its full width.
+  await p.go('http://quiet-garden-club.example/'); await wait(800);
+  await ui.run(async () => { await (globalThis.browser ?? chrome).action.openPopup(); });
+  const real = await until(() => ui.run(() => { const w = (globalThis.browser ?? chrome).extension.getViews({ type: 'popup' })[0]; return w?.document.body?.dataset.ready ? { width: w.innerWidth, head: w.document.querySelector('h1').textContent } : null; }), 'real popup');
+  assert.ok(real.width >= 330 && real.width <= 360, `the popup is ${real.width} wide`); assert.notEqual(real.head, 'Not working right now.'); ok(`the real popup has its full width (${real.width})`);
+  await ui.run(() => (globalThis.browser ?? chrome).extension.getViews({ type: 'popup' })[0]?.close());
 
   // Firefox asks its own question here, which cannot be answered from a script, so the test sets the choice directly.
   if (ff) await ui.run(async () => { await browser.storage.local.set({ live: true, asked: true }); await browser.runtime.sendMessage({ do: 'mode' }); });
